@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Repeating tile of outlined medical icons. Used as a faint background texture. -->
+  <g fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <!-- cross -->
+    <path d="M30 18 h12 v12 h12 v12 h-12 v12 h-12 v-12 h-12 v-12 h12 z"/>
+    <!-- heart with pulse -->
+    <path d="M140 46 c-10 -10 -26 -2 -22 12 c3 10 22 22 22 22 s19 -12 22 -22 c4 -14 -12 -22 -22 -12 z"/>
+    <path d="M114 62 h10 l5 -8 l6 14 l5 -6 h18"/>
+    <!-- capsule -->
+    <g transform="rotate(-35 50 140)">
+      <rect x="28" y="130" width="44" height="20" rx="10"/>
+      <path d="M50 130 v20"/>
+    </g>
+    <!-- stethoscope -->
+    <path d="M128 118 v18 a14 14 0 0 0 28 0 v-18"/>
+    <path d="M142 150 v14 a12 12 0 0 0 24 0 v-6"/>
+    <circle cx="166" cy="152" r="6"/>
+  </g>
+  <g fill="#0d9488" opacity="0.45">
+    <circle cx="100" cy="100" r="2.5"/><circle cx="0" cy="100" r="2"/><circle cx="200" cy="100" r="2"/>
+    <circle cx="100" cy="0" r="2"/><circle cx="100" cy="200" r="2"/>
+  </g>
+</svg>

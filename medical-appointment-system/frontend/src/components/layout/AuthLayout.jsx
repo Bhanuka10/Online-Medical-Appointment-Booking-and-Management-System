@@ -13,9 +13,10 @@ const POINTS = [
 export function AuthLayout() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="relative hidden overflow-hidden bg-primary-700 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-primary-600" aria-hidden="true" />
-        <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-primary-800/60" aria-hidden="true" />
+      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-primary-700 via-primary-700 to-secondary-700 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="pointer-events-none absolute inset-0 bg-[url('/images/lotus-pattern.svg')] bg-[length:130px_130px] opacity-[0.08] invert" aria-hidden="true" />
+        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
+        <img src="/images/sigiriya-landscape.svg" alt="" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-80 w-full object-cover object-bottom select-none" />
         <div className="relative">
           <Logo light />
         </div>
@@ -41,11 +42,12 @@ export function AuthLayout() {
         <p className="relative text-xs text-primary-200">Academic demonstration project - all data is fictional.</p>
       </aside>
 
-      <main className="flex min-h-screen flex-col bg-white">
-        <div className="flex h-16 items-center px-6 lg:hidden">
+      <main className="relative flex min-h-screen flex-col overflow-hidden bg-white">
+        <div className="pointer-events-none absolute inset-0 bg-[url('/images/medical-pattern.svg')] bg-[length:200px_200px] opacity-[0.022]" aria-hidden="true" />
+        <div className="relative flex h-16 items-center px-6 lg:hidden">
           <Logo />
         </div>
-        <div className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
+        <div className="relative flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
           <div className="w-full max-w-xl">
             <PageTransition>
               <Outlet />

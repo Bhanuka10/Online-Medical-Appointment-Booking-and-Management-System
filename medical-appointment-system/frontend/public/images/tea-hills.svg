@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
+  <!-- Stylised Sri Lankan hill country: misty mountains, tea plantation terraces, shade trees and a winding road. Decorative. -->
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7d2fe"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#99f6e4"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="hill3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+
+  <!-- distant peaks (Adam's Peak style) -->
+  <path fill="url(#far)" d="M0 260 L120 200 L230 236 L360 150 L470 214 L560 180 L700 96 L820 190 L930 160 L1060 220 L1180 140 L1300 206 L1420 170 L1600 230 V420 H0 Z"/>
+  <path fill="#ffffff" opacity="0.7" d="M680 112 L700 96 L722 114 L708 110 L700 116 L692 110 Z"/>
+
+  <!-- mist -->
+  <g fill="#ffffff" opacity="0.65">
+    <ellipse cx="300" cy="238" rx="260" ry="18"/>
+    <ellipse cx="1000" cy="226" rx="320" ry="16"/>
+    <ellipse cx="1450" cy="246" rx="200" ry="14"/>
+  </g>
+
+  <!-- hill 1 with tea rows -->
+  <path fill="url(#hill1)" d="M0 300 C200 240 380 250 560 286 C740 250 920 236 1100 270 C1280 240 1440 250 1600 280 V420 H0 Z"/>
+  <g fill="none" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9">
+    <path d="M40 300 C220 256 380 262 540 294"/>
+    <path d="M60 318 C230 278 390 282 560 312"/>
+    <path d="M620 284 C780 256 940 248 1090 278"/>
+    <path d="M640 302 C800 274 950 268 1110 296"/>
+    <path d="M1150 276 C1290 252 1440 258 1580 286"/>
+  </g>
+
+  <!-- hill 2 -->
+  <path fill="url(#hill2)" d="M0 340 C160 300 320 296 480 330 C640 300 820 290 980 320 C1160 290 1360 296 1600 330 V420 H0 Z"/>
+  <g fill="none" stroke="#0f766e" stroke-opacity="0.4" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 10">
+    <path d="M20 346 C170 312 320 310 470 340"/>
+    <path d="M30 364 C180 332 330 330 480 358"/>
+    <path d="M520 334 C680 308 830 300 970 330"/>
+    <path d="M530 352 C690 328 840 320 990 348"/>
+    <path d="M1020 326 C1180 300 1380 304 1580 336"/>
+    <path d="M1030 346 C1190 322 1390 326 1590 356"/>
+  </g>
+
+  <!-- shade trees -->
+  <g>
+    <rect x="404" y="290" width="5" height="26" fill="#78716c"/>
+    <ellipse cx="406" cy="286" rx="20" ry="12" fill="#0f766e"/>
+    <rect x="884" y="276" width="5" height="26" fill="#78716c"/>
+    <ellipse cx="886" cy="272" rx="22" ry="12" fill="#0f766e"/>
+    <rect x="1304" y="284" width="5" height="26" fill="#78716c"/>
+    <ellipse cx="1306" cy="280" rx="18" ry="11" fill="#0f766e"/>
+  </g>
+
+  <!-- front hill with road -->
+  <path fill="url(#hill3)" d="M0 384 C200 350 420 356 640 376 C860 350 1100 350 1320 372 C1440 360 1520 362 1600 370 V420 H0 Z"/>
+  <path fill="none" stroke="#f1f5f9" stroke-opacity="0.75" stroke-width="7" stroke-linecap="round" d="M720 420 C760 396 700 384 760 370 C820 356 900 360 940 344"/>
+  <g fill="none" stroke="#064e3b" stroke-opacity="0.25" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12">
+    <path d="M20 398 C220 368 420 372 620 390"/>
+    <path d="M980 388 C1160 366 1380 368 1590 384"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice">
+  <!-- Stylised southern coast of Sri Lanka: an old fort wall with a lighthouse, palms, a fishing boat and the ocean. Decorative. -->
+  <defs>
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#fcd34d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sun glow -->
+  <circle cx="1320" cy="150" r="70" fill="#fde68a" opacity="0.55"/>
+  <circle cx="1320" cy="150" r="44" fill="#fcd34d" opacity="0.7"/>
+
+  <!-- ocean -->
+  <path fill="url(#ocean)" d="M0 250 H1600 V380 H0 Z" opacity="0.85"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round">
+    <path d="M60 280 q20 -8 40 0 t40 0"/><path d="M300 300 q20 -8 40 0 t40 0"/><path d="M620 276 q20 -8 40 0 t40 0"/>
+    <path d="M900 296 q20 -8 40 0 t40 0"/><path d="M1180 272 q20 -8 40 0 t40 0"/><path d="M1420 300 q20 -8 40 0 t40 0"/>
+  </g>
+
+  <!-- fishing boat (oruwa) -->
+  <g transform="translate(1100 236)">
+    <path d="M0 22 C30 34 90 34 120 22 L110 30 C80 40 40 40 10 30 Z" fill="#7c2d12"/>
+    <path d="M20 22 L20 30 M100 22 L100 30" stroke="#7c2d12" stroke-width="3"/>
+    <path d="M18 14 H104" stroke="#a16207" stroke-width="3"/>
+    <rect x="58" y="-46" width="3" height="66" fill="#78350f"/>
+    <path d="M62 -44 C96 -30 100 4 62 14 Z" fill="#ffffff" opacity="0.95"/>
+  </g>
+
+  <!-- fort wall -->
+  <path fill="#e2e8f0" d="M0 250 V196 h40 v-14 h24 v14 h40 v-14 h24 v14 h40 v-14 h24 v14 h40 v-14 h24 v14 h40 v-14 h24 v14 H420 V250 Z"/>
+  <path fill="#cbd5e1" d="M0 232 H420 V250 H0 Z"/>
+
+  <!-- lighthouse -->
+  <g>
+    <polygon points="300,196 344,196 336,66 308,66" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="302" y="58" width="40" height="10" rx="2" fill="#94a3b8"/>
+    <rect x="309" y="30" width="26" height="28" rx="3" fill="#fde68a" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M304 30 L322 12 L340 30 Z" fill="#1e40af"/>
+    <rect x="316" y="100" width="12" height="16" rx="6" fill="#bae6fd"/>
+    <rect x="316" y="140" width="12" height="16" rx="6" fill="#bae6fd"/>
+    <path d="M335 44 L420 22 L420 66 Z" fill="#fef3c7" opacity="0.6"/>
+  </g>
+
+  <!-- beach -->
+  <path fill="url(#sand)" d="M420 250 C560 240 680 262 820 254 C900 250 940 256 1000 262 L1000 380 H420 Z" opacity="0.95"/>
+  <path fill="url(#sand)" d="M1400 262 C1480 250 1540 254 1600 248 V380 H1400 Z" opacity="0.95"/>
+
+  <!-- palms -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M560 262 C556 214 566 172 590 136" stroke="#78716c" stroke-width="9"/>
+    <g stroke="#0f766e" stroke-width="7">
+      <path d="M590 136 C566 122 540 126 522 146"/><path d="M590 136 C574 108 548 102 530 106"/>
+      <path d="M590 136 C600 106 624 98 648 104"/><path d="M590 136 C618 126 640 134 654 154"/>
+      <path d="M590 136 C588 112 596 96 608 84"/>
+    </g>
+    <path d="M760 262 C766 222 784 190 808 164" stroke="#78716c" stroke-width="8"/>
+    <g stroke="#0d9488" stroke-width="6">
+      <path d="M808 164 C786 150 762 154 746 172"/><path d="M808 164 C794 140 770 134 752 138"/>
+      <path d="M808 164 C818 138 840 130 862 136"/><path d="M808 164 C834 156 854 164 866 182"/>
+    </g>
+    <path d="M1500 262 C1496 220 1484 186 1462 156" stroke="#78716c" stroke-width="8"/>
+    <g stroke="#0f766e" stroke-width="6">
+      <path d="M1462 156 C1438 142 1414 146 1398 164"/><path d="M1462 156 C1446 130 1422 124 1404 128"/>
+      <path d="M1462 156 C1472 128 1494 120 1516 126"/><path d="M1462 156 C1488 146 1508 154 1520 172"/>
+    </g>
+  </g>
+</svg>

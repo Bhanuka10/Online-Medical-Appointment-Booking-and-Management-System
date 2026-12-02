@@ -47,10 +47,12 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="border-b border-line bg-gradient-to-b from-primary-50 to-white">
-        <div className="container-page py-12">
+      <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-sky-50 via-white to-amber-50/60">
+        <div className="pointer-events-none absolute inset-0 bg-[url('/images/lotus-pattern.svg')] bg-[length:120px_120px] opacity-[0.06]" aria-hidden="true" />
+        <img src="/images/southern-coast.svg" alt="" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full object-cover object-bottom select-none sm:h-60 lg:h-80" />
+        <div className="container-page relative pt-14 pb-48 sm:pb-64 lg:pb-80">
           <p className="text-sm font-semibold tracking-wide text-secondary-700 uppercase">Contact</p>
-          <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">We are here to help</h1>
+          <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">We are here to help</h1>
           <p className="mt-3 max-w-2xl text-base text-muted">
             Questions about an appointment, your account or our services? Send us a message or reach the front desk
             directly. For medical emergencies, call 1990 or go to the nearest emergency unit.

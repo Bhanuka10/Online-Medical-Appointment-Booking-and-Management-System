@@ -307,8 +307,9 @@ function DashboardShell() {
           <UserMenu user={user} basePath={basePath} onLogout={() => setConfirmLogout(true)} />
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div className="mx-auto w-full max-w-7xl">
+        <main className="relative flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div className="pointer-events-none absolute inset-0 bg-[url('/images/medical-pattern.svg')] bg-[length:220px_220px] opacity-[0.03]" aria-hidden="true" />
+          <div className="relative mx-auto w-full max-w-7xl">
             <PageTransition>
               <Outlet />
             </PageTransition>
