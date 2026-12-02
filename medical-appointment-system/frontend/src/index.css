@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens - a calm, clinical palette.
+ *   primary   deep medical blue  #2563EB
+ *   secondary teal               #0D9488
+ *   canvas    light blue-gray    #F8FAFC   (page background)
+ *   ink       dark navy          #0F172A   (text)
+ *   muted     slate              #64748B   (secondary text)
+ */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --color-secondary-50: #f0fdfa;
+  --color-secondary-100: #ccfbf1;
+  --color-secondary-200: #99f6e4;
+  --color-secondary-300: #5eead4;
+  --color-secondary-400: #2dd4bf;
+  --color-secondary-500: #14b8a6;
+  --color-secondary-600: #0d9488;
+  --color-secondary-700: #0f766e;
+  --color-secondary-800: #115e59;
+  --color-secondary-900: #134e4a;
+
+  /*
+   * Type scale, about one step larger than the Tailwind defaults for readability.
+   * Only the sizes change; the line-height ratios and the spacing scale stay as they were.
+   */
+  --text-xs: 0.8125rem; /* 13px (default 12px) */
+  --text-sm: 0.9375rem; /* 15px (default 14px) */
+  --text-base: 1.0625rem; /* 17px (default 16px) */
+  --text-lg: 1.1875rem; /* 19px (default 18px) */
+  --text-xl: 1.3125rem; /* 21px (default 20px) */
+  --text-2xl: 1.5625rem; /* 25px (default 24px) */
+  --text-3xl: 1.9375rem; /* 31px (default 30px) */
+  --text-4xl: 2.375rem; /* 38px (default 36px) */
+  --text-5xl: 3.125rem; /* 50px (default 48px) */
+  --text-6xl: 3.875rem; /* 62px (default 60px) */
+  --text-7xl: 4.625rem; /* 74px (default 72px) */
+
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.05);
+  --shadow-raised: 0 4px 6px -1px rgb(15 23 42 / 0.06), 0 10px 24px -6px rgb(15 23 42 / 0.1);
+  --shadow-overlay: 0 20px 40px -12px rgb(15 23 42 / 0.25);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-ink;
+  }
+
+  /* One consistent, clearly visible keyboard focus ring. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-primary-100);
+  }
+
+  /* Buttons are clickable: Tailwind v4 no longer sets this by default. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Loading placeholder with a soft moving highlight. */
+  .skeleton {
+    @apply animate-shimmer rounded-md;
+    background: linear-gradient(90deg, #e9eef5 25%, #f4f7fb 37%, #e9eef5 63%);
+    background-size: 200% 100%;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Thin, unobtrusive scrollbars inside panels. */
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+}

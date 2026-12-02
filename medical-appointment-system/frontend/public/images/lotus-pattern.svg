@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Repeating lotus motif (Sri Lankan decorative tradition). Used as a faint background tile. -->
+  <g fill="none" stroke="#2563eb" stroke-width="1.4" stroke-linejoin="round" opacity="0.5">
+    <path d="M60 30 C52 42 52 56 60 66 C68 56 68 42 60 30 Z"/>
+    <path d="M60 66 C50 60 40 50 38 40 C48 42 56 52 60 66 Z"/>
+    <path d="M60 66 C70 60 80 50 82 40 C72 42 64 52 60 66 Z"/>
+    <path d="M60 66 C48 66 36 60 30 52 C42 50 54 56 60 66 Z"/>
+    <path d="M60 66 C72 66 84 60 90 52 C78 50 66 56 60 66 Z"/>
+    <path d="M38 72 C50 76 70 76 82 72"/>
+  </g>
+  <g fill="#0d9488" opacity="0.35">
+    <circle cx="0" cy="0" r="2"/><circle cx="120" cy="0" r="2"/><circle cx="0" cy="120" r="2"/><circle cx="120" cy="120" r="2"/>
+  </g>
+</svg>

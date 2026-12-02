@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice">
+  <!-- Stylised Sri Lankan landscape with the Sigiriya rock, hills and palms. Drawn in white so it can sit on any coloured background. Decorative. -->
+  <!-- distant hills -->
+  <path fill="#ffffff" opacity="0.07" d="M0 300 C120 230 220 250 320 270 C420 220 520 210 600 250 C700 200 820 210 920 260 C1020 230 1120 240 1200 270 V400 H0 Z"/>
+  <!-- Sigiriya rock -->
+  <path fill="#ffffff" opacity="0.2" d="M470 330 C478 280 486 220 500 178 C506 160 520 150 540 146 C580 140 640 140 680 148 C700 152 712 164 716 182 C726 226 732 280 742 330 Z"/>
+  <path fill="none" d="M520 178 C560 170 640 170 690 180" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
+  <!-- jungle at the base -->
+  <g fill="#ffffff" opacity="0.08">
+    <circle cx="440" cy="330" r="34"/><circle cx="490" cy="320" r="30"/><circle cx="540" cy="330" r="34"/>
+    <circle cx="600" cy="322" r="30"/><circle cx="660" cy="330" r="34"/><circle cx="720" cy="322" r="30"/>
+    <circle cx="770" cy="332" r="34"/>
+  </g>
+  <!-- near hills -->
+  <path fill="#ffffff" opacity="0.10" d="M0 350 C150 310 260 330 380 345 C520 330 640 320 760 340 C900 320 1050 320 1200 345 V400 H0 Z"/>
+  <!-- palms -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity="0.22">
+    <path d="M120 400 C124 350 134 310 152 276" stroke-width="8"/>
+    <g stroke-width="6">
+      <path d="M152 276 C128 262 104 266 88 284"/><path d="M152 276 C136 250 112 244 94 248"/>
+      <path d="M152 276 C162 248 184 240 206 246"/><path d="M152 276 C178 266 198 274 212 292"/>
+    </g>
+    <path d="M1060 400 C1056 352 1044 314 1024 284" stroke-width="8"/>
+    <g stroke-width="6">
+      <path d="M1024 284 C1000 270 976 274 960 292"/><path d="M1024 284 C1008 258 984 252 966 256"/>
+      <path d="M1024 284 C1034 256 1056 248 1078 254"/><path d="M1024 284 C1050 274 1070 282 1084 300"/>
+    </g>
+  </g>
+  <!-- birds -->
+  <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.35">
+    <path d="M300 120 q10 -10 20 0 q10 -10 20 0"/><path d="M360 96 q8 -8 16 0 q8 -8 16 0"/><path d="M820 70 q8 -8 16 0 q8 -8 16 0"/>
+  </g>
+</svg>

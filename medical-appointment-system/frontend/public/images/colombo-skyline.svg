@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice">
+  <!-- Stylised Colombo skyline: Lotus Tower, city blocks, a hospital, palm trees and the Indian Ocean. Decorative. -->
+  <defs>
+    <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="bud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0abfc"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+
+  <!-- far city layer -->
+  <path fill="#dbeafe" d="M0 300V240h40v-30h36v30h30v-50h44v60h26v-80h40v80h30v-40h50v40h24v-66h46v66h30v-30h40v30h40v-90h52v90h26v-46h44v46h40v-70h36v70h30v-36h52v36h34v-100h46v100h30v-60h40v60h24v-40h50v40h40v-80h44v80h26v-50h40v50h36v-30h44v30h40v-96h50v96h30v-56h36v56h40v-40h50v40h44v-70h40v70h46v60z"/>
+
+  <!-- middle city layer with windows -->
+  <g fill="#bfdbfe">
+    <rect x="60" y="230" width="70" height="100" rx="3"/>
+    <rect x="150" y="200" width="56" height="130" rx="3"/>
+    <rect x="300" y="215" width="90" height="115" rx="3"/>
+    <rect x="410" y="180" width="60" height="150" rx="3"/>
+    <rect x="620" y="210" width="80" height="120" rx="3"/>
+    <rect x="720" y="170" width="54" height="160" rx="3"/>
+    <rect x="1010" y="200" width="70" height="130" rx="3"/>
+    <rect x="1250" y="190" width="64" height="140" rx="3"/>
+    <rect x="1330" y="225" width="90" height="105" rx="3"/>
+    <rect x="1450" y="200" width="60" height="130" rx="3"/>
+  </g>
+  <g fill="#eff6ff" opacity="0.9">
+    <rect x="160" y="212" width="10" height="8"/><rect x="180" y="212" width="10" height="8"/>
+    <rect x="160" y="232" width="10" height="8"/><rect x="180" y="232" width="10" height="8"/>
+    <rect x="160" y="252" width="10" height="8"/><rect x="180" y="252" width="10" height="8"/>
+    <rect x="420" y="194" width="10" height="8"/><rect x="440" y="194" width="10" height="8"/>
+    <rect x="420" y="214" width="10" height="8"/><rect x="440" y="214" width="10" height="8"/>
+    <rect x="420" y="234" width="10" height="8"/><rect x="440" y="234" width="10" height="8"/>
+    <rect x="730" y="184" width="10" height="8"/><rect x="752" y="184" width="10" height="8"/>
+    <rect x="730" y="204" width="10" height="8"/><rect x="752" y="204" width="10" height="8"/>
+    <rect x="730" y="224" width="10" height="8"/><rect x="752" y="224" width="10" height="8"/>
+    <rect x="1262" y="204" width="10" height="8"/><rect x="1284" y="204" width="10" height="8"/>
+    <rect x="1262" y="224" width="10" height="8"/><rect x="1284" y="224" width="10" height="8"/>
+    <rect x="1462" y="214" width="10" height="8"/><rect x="1484" y="214" width="10" height="8"/>
+    <rect x="1462" y="234" width="10" height="8"/><rect x="1484" y="234" width="10" height="8"/>
+  </g>
+
+  <!-- Lotus Tower -->
+  <g>
+    <rect x="1140" y="300" width="56" height="30" rx="4" fill="#6366f1" opacity="0.85"/>
+    <polygon points="1160,302 1176,302 1172,128 1164,128" fill="url(#tower)"/>
+    <path d="M1168 44 C1138 72 1134 108 1150 130 L1186 130 C1202 108 1198 72 1168 44 Z" fill="url(#bud)"/>
+    <path d="M1168 50 C1156 76 1156 108 1162 128 M1168 50 C1180 76 1180 108 1174 128 M1150 86 C1156 104 1160 118 1162 128 M1186 86 C1180 104 1176 118 1174 128" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" fill="none"/>
+    <rect x="1166.5" y="4" width="3" height="42" rx="1.5" fill="#6366f1"/>
+    <circle cx="1168" cy="4" r="3" fill="#f472b6"/>
+  </g>
+
+  <!-- hospital -->
+  <g>
+    <rect x="820" y="200" width="160" height="130" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="3"/>
+    <rect x="860" y="178" width="80" height="26" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="3"/>
+    <rect x="893" y="150" width="14" height="40" rx="3" fill="#14b8a6"/>
+    <rect x="880" y="163" width="40" height="14" rx="3" fill="#14b8a6"/>
+    <g fill="#bfdbfe">
+      <rect x="838" y="220" width="22" height="16" rx="2"/><rect x="872" y="220" width="22" height="16" rx="2"/>
+      <rect x="906" y="220" width="22" height="16" rx="2"/><rect x="940" y="220" width="22" height="16" rx="2"/>
+      <rect x="838" y="250" width="22" height="16" rx="2"/><rect x="872" y="250" width="22" height="16" rx="2"/>
+      <rect x="906" y="250" width="22" height="16" rx="2"/><rect x="940" y="250" width="22" height="16" rx="2"/>
+    </g>
+    <rect x="882" y="284" width="36" height="46" rx="3" fill="#2563eb" opacity="0.85"/>
+  </g>
+
+  <!-- palm trees -->
+  <g fill="none" stroke-linecap="round">
+    <g>
+      <path d="M250 332 C252 290 262 250 280 214" stroke="#78716c" stroke-width="9"/>
+      <g stroke="#0f766e" stroke-width="7">
+        <path d="M280 214 C256 200 232 204 214 222"/><path d="M280 214 C262 188 238 182 222 186"/>
+        <path d="M280 214 C290 186 312 178 334 184"/><path d="M280 214 C306 204 326 212 340 230"/>
+        <path d="M280 214 C278 192 286 176 298 166"/>
+      </g>
+    </g>
+    <g>
+      <path d="M560 332 C556 296 546 262 530 236" stroke="#78716c" stroke-width="8"/>
+      <g stroke="#0d9488" stroke-width="6">
+        <path d="M530 236 C510 222 488 226 474 242"/><path d="M530 236 C516 212 494 206 478 210"/>
+        <path d="M530 236 C540 212 560 204 580 210"/><path d="M530 236 C554 228 572 236 584 252"/>
+      </g>
+    </g>
+    <g>
+      <path d="M1040 332 C1042 298 1052 266 1068 238" stroke="#78716c" stroke-width="8"/>
+      <g stroke="#0f766e" stroke-width="6">
+        <path d="M1068 238 C1046 226 1024 230 1010 246"/><path d="M1068 238 C1054 214 1032 208 1016 212"/>
+        <path d="M1068 238 C1078 214 1098 206 1118 212"/><path d="M1068 238 C1092 230 1110 238 1122 254"/>
+      </g>
+    </g>
+    <g>
+      <path d="M1530 332 C1526 290 1514 254 1494 222" stroke="#78716c" stroke-width="9"/>
+      <g stroke="#0d9488" stroke-width="7">
+        <path d="M1494 222 C1470 208 1446 212 1430 230"/><path d="M1494 222 C1478 196 1454 190 1436 194"/>
+        <path d="M1494 222 C1504 194 1526 186 1548 192"/><path d="M1494 222 C1520 212 1540 220 1554 238"/>
+        <path d="M1494 222 C1492 200 1500 184 1512 174"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ground and ocean -->
+  <rect x="0" y="326" width="1600" height="8" fill="#99f6e4"/>
+  <path fill="url(#sea)" d="M0 334 C80 324 160 344 240 334 S400 324 480 334 S640 344 720 334 S880 324 960 334 S1120 344 1200 334 S1360 324 1440 334 S1560 344 1600 334 V360 H0 Z"/>
+</svg>

@@ -1,0 +1,2184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Medical Appointment Booking and Hospital Management System
+  WSDL 1.1 contract - document/literal wrapped style, SOAP 1.1 over HTTP.
+
+  GENERATED FILE - do not edit by hand.
+  Source: backend/src/soap/definitions/contract.js
+  Regenerate with: npm run wsdl
+-->
+<wsdl:definitions name="MedicalAppointmentService"
+  targetNamespace="http://medicalappointment.example.com/soap"
+  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:med="http://medicalappointment.example.com/soap">
+
+  <wsdl:documentation>
+    SOAP web service of the Medical Appointment Booking and Hospital Management System.
+    Protected operations require a Firebase ID token in the HTTP header "Authorization: Bearer &lt;token&gt;".
+    Errors are returned as SOAP 1.1 Faults whose detail element contains a med:ServiceFault.
+  </wsdl:documentation>
+
+  <wsdl:types>
+    <xs:schema targetNamespace="http://medicalappointment.example.com/soap" elementFormDefault="qualified">
+
+      <!-- ===================== Simple types ===================== -->
+      <xs:simpleType name="DateString">
+        <xs:annotation><xs:documentation>Calendar date in the hospital timezone (Asia/Colombo), formatted YYYY-MM-DD.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="\d{4}-\d{2}-\d{2}"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="TimeString">
+        <xs:annotation><xs:documentation>Wall-clock time in the hospital timezone (Asia/Colombo), 24-hour HH:mm.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="([01]\d|2[0-3]):[0-5]\d"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="AppointmentStatus">
+        <xs:annotation><xs:documentation>Lifecycle state of an appointment.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="PENDING"/>
+          <xs:enumeration value="CONFIRMED"/>
+          <xs:enumeration value="REJECTED"/>
+          <xs:enumeration value="CANCELLED"/>
+          <xs:enumeration value="COMPLETED"/>
+          <xs:enumeration value="NO_SHOW"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="UserRole">
+        <xs:annotation><xs:documentation>Role assigned to a user by the server.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="patient"/>
+          <xs:enumeration value="doctor"/>
+          <xs:enumeration value="admin"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="AccountStatus">
+        <xs:annotation><xs:documentation>Whether an account may sign in and be booked.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ACTIVE"/>
+          <xs:enumeration value="INACTIVE"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="DayOfWeek">
+        <xs:annotation><xs:documentation>Three-letter day of week.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="MON"/>
+          <xs:enumeration value="TUE"/>
+          <xs:enumeration value="WED"/>
+          <xs:enumeration value="THU"/>
+          <xs:enumeration value="FRI"/>
+          <xs:enumeration value="SAT"/>
+          <xs:enumeration value="SUN"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="Gender">
+        <xs:annotation><xs:documentation>Patient gender.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="MALE"/>
+          <xs:enumeration value="FEMALE"/>
+          <xs:enumeration value="OTHER"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="SpecializationAction">
+        <xs:annotation><xs:documentation>Action performed by ManageSpecializations.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="ADD"/>
+          <xs:enumeration value="UPDATE"/>
+          <xs:enumeration value="DELETE"/>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType name="SlotStatus">
+        <xs:annotation><xs:documentation>Why a slot is or is not bookable.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="AVAILABLE"/>
+          <xs:enumeration value="BOOKED"/>
+          <xs:enumeration value="PAST"/>
+        </xs:restriction>
+      </xs:simpleType>
+
+      <!-- ===================== Complex types ==================== -->
+      <xs:complexType name="User">
+        <xs:sequence>
+          <xs:element name="uid" type="xs:string"/>
+          <xs:element name="fullName" type="xs:string"/>
+          <xs:element name="email" type="xs:string"/>
+          <xs:element name="phone" type="xs:string" minOccurs="0"/>
+          <xs:element name="role" type="med:UserRole"/>
+          <xs:element name="profileImage" type="xs:string" minOccurs="0"/>
+          <xs:element name="accountStatus" type="med:AccountStatus"/>
+          <xs:element name="patientId" type="xs:string" minOccurs="0"/>
+          <xs:element name="doctorId" type="xs:string" minOccurs="0"/>
+          <xs:element name="createdAt" type="xs:dateTime" minOccurs="0"/>
+          <xs:element name="updatedAt" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Specialization">
+        <xs:sequence>
+          <xs:element name="specializationId" type="xs:string"/>
+          <xs:element name="name" type="xs:string"/>
+          <xs:element name="description" type="xs:string" minOccurs="0"/>
+          <xs:element name="icon" type="xs:string" minOccurs="0"/>
+          <xs:element name="doctorCount" type="xs:int" minOccurs="0"/>
+          <xs:element name="createdAt" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="WorkingHours">
+        <xs:sequence>
+          <xs:element name="startTime" type="med:TimeString"/>
+          <xs:element name="endTime" type="med:TimeString"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Doctor">
+        <xs:sequence>
+          <xs:element name="doctorId" type="xs:string"/>
+          <xs:element name="uid" type="xs:string" minOccurs="0"/>
+          <xs:element name="fullName" type="xs:string"/>
+          <xs:element name="email" type="xs:string" minOccurs="0"/>
+          <xs:element name="phone" type="xs:string" minOccurs="0"/>
+          <xs:element name="specializationId" type="xs:string"/>
+          <xs:element name="specializationName" type="xs:string" minOccurs="0"/>
+          <xs:element name="qualifications" type="xs:string"/>
+          <xs:element name="experience" type="xs:int"/>
+          <xs:element name="biography" type="xs:string" minOccurs="0"/>
+          <xs:element name="consultationFee" type="xs:decimal"/>
+          <xs:element name="profileImage" type="xs:string" minOccurs="0"/>
+          <xs:element name="workingDays" type="med:DayList" minOccurs="0"/>
+          <xs:element name="workingHours" type="med:WorkingHours" minOccurs="0"/>
+          <xs:element name="appointmentDuration" type="xs:int" minOccurs="0"/>
+          <xs:element name="accountStatus" type="med:AccountStatus"/>
+          <xs:element name="createdAt" type="xs:dateTime" minOccurs="0"/>
+          <xs:element name="updatedAt" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Patient">
+        <xs:sequence>
+          <xs:element name="patientId" type="xs:string"/>
+          <xs:element name="uid" type="xs:string" minOccurs="0"/>
+          <xs:element name="fullName" type="xs:string"/>
+          <xs:element name="email" type="xs:string" minOccurs="0"/>
+          <xs:element name="phone" type="xs:string" minOccurs="0"/>
+          <xs:element name="dateOfBirth" type="med:DateString" minOccurs="0"/>
+          <xs:element name="gender" type="med:Gender" minOccurs="0"/>
+          <xs:element name="address" type="xs:string" minOccurs="0"/>
+          <xs:element name="accountStatus" type="med:AccountStatus" minOccurs="0"/>
+          <xs:element name="totalAppointments" type="xs:int" minOccurs="0"/>
+          <xs:element name="lastAppointmentDate" type="med:DateString" minOccurs="0"/>
+          <xs:element name="createdAt" type="xs:dateTime" minOccurs="0"/>
+          <xs:element name="updatedAt" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Break">
+        <xs:sequence>
+          <xs:element name="startTime" type="med:TimeString"/>
+          <xs:element name="endTime" type="med:TimeString"/>
+          <xs:element name="label" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="BlockedDate">
+        <xs:sequence>
+          <xs:element name="date" type="med:DateString"/>
+          <xs:element name="reason" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Availability">
+        <xs:sequence>
+          <xs:element name="availabilityId" type="xs:string"/>
+          <xs:element name="doctorId" type="xs:string"/>
+          <xs:element name="workingDays" type="med:DayList"/>
+          <xs:element name="startTime" type="med:TimeString"/>
+          <xs:element name="endTime" type="med:TimeString"/>
+          <xs:element name="appointmentDuration" type="xs:int"/>
+          <xs:element name="breaks" type="med:BreakList"/>
+          <xs:element name="blockedDates" type="med:BlockedDateList"/>
+          <xs:element name="updatedAt" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Slot">
+        <xs:sequence>
+          <xs:element name="startTime" type="med:TimeString"/>
+          <xs:element name="endTime" type="med:TimeString"/>
+          <xs:element name="available" type="xs:boolean"/>
+          <xs:element name="status" type="med:SlotStatus"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Appointment">
+        <xs:sequence>
+          <xs:element name="appointmentId" type="xs:string"/>
+          <xs:element name="patientId" type="xs:string"/>
+          <xs:element name="patientName" type="xs:string" minOccurs="0"/>
+          <xs:element name="patientEmail" type="xs:string" minOccurs="0"/>
+          <xs:element name="patientPhone" type="xs:string" minOccurs="0"/>
+          <xs:element name="doctorId" type="xs:string"/>
+          <xs:element name="doctorName" type="xs:string" minOccurs="0"/>
+          <xs:element name="specializationName" type="xs:string" minOccurs="0"/>
+          <xs:element name="appointmentDate" type="med:DateString"/>
+          <xs:element name="startTime" type="med:TimeString"/>
+          <xs:element name="endTime" type="med:TimeString"/>
+          <xs:element name="startAtUtc" type="xs:dateTime" minOccurs="0"/>
+          <xs:element name="endAtUtc" type="xs:dateTime" minOccurs="0"/>
+          <xs:element name="reason" type="xs:string" minOccurs="0"/>
+          <xs:element name="status" type="med:AppointmentStatus"/>
+          <xs:element name="statusReason" type="xs:string" minOccurs="0"/>
+          <xs:element name="doctorNotes" type="xs:string" minOccurs="0"/>
+          <xs:element name="createdAt" type="xs:dateTime" minOccurs="0"/>
+          <xs:element name="updatedAt" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="Notification">
+        <xs:sequence>
+          <xs:element name="notificationId" type="xs:string"/>
+          <xs:element name="userId" type="xs:string"/>
+          <xs:element name="title" type="xs:string"/>
+          <xs:element name="message" type="xs:string"/>
+          <xs:element name="type" type="xs:string"/>
+          <xs:element name="isRead" type="xs:boolean"/>
+          <xs:element name="createdAt" type="xs:dateTime"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ActivityLog">
+        <xs:sequence>
+          <xs:element name="logId" type="xs:string"/>
+          <xs:element name="userId" type="xs:string" minOccurs="0"/>
+          <xs:element name="userName" type="xs:string" minOccurs="0"/>
+          <xs:element name="userRole" type="xs:string" minOccurs="0"/>
+          <xs:element name="action" type="xs:string"/>
+          <xs:element name="description" type="xs:string"/>
+          <xs:element name="timestamp" type="xs:dateTime"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PlatformSettings">
+        <xs:sequence>
+          <xs:element name="hospitalName" type="xs:string"/>
+          <xs:element name="tagline" type="xs:string" minOccurs="0"/>
+          <xs:element name="contactEmail" type="xs:string"/>
+          <xs:element name="contactPhone" type="xs:string"/>
+          <xs:element name="address" type="xs:string"/>
+          <xs:element name="openingHours" type="xs:string"/>
+          <xs:element name="timezone" type="xs:string"/>
+          <xs:element name="maxAdvanceBookingDays" type="xs:int"/>
+          <xs:element name="minLeadTimeMinutes" type="xs:int"/>
+          <xs:element name="allowPatientRegistration" type="xs:boolean"/>
+          <xs:element name="updatedAt" type="xs:dateTime" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="LabelCount">
+        <xs:sequence>
+          <xs:element name="label" type="xs:string"/>
+          <xs:element name="count" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="DashboardStatistics">
+        <xs:sequence>
+          <xs:element name="totalPatients" type="xs:int"/>
+          <xs:element name="totalDoctors" type="xs:int"/>
+          <xs:element name="activeDoctors" type="xs:int"/>
+          <xs:element name="totalSpecializations" type="xs:int"/>
+          <xs:element name="totalAppointments" type="xs:int"/>
+          <xs:element name="todayAppointments" type="xs:int"/>
+          <xs:element name="pendingAppointments" type="xs:int"/>
+          <xs:element name="confirmedAppointments" type="xs:int"/>
+          <xs:element name="completedAppointments" type="xs:int"/>
+          <xs:element name="cancelledAppointments" type="xs:int"/>
+          <xs:element name="rejectedAppointments" type="xs:int"/>
+          <xs:element name="noShowAppointments" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="DoctorStatistics">
+        <xs:sequence>
+          <xs:element name="todayAppointments" type="xs:int"/>
+          <xs:element name="pendingRequests" type="xs:int"/>
+          <xs:element name="upcomingAppointments" type="xs:int"/>
+          <xs:element name="completedAppointments" type="xs:int"/>
+          <xs:element name="cancelledAppointments" type="xs:int"/>
+          <xs:element name="noShowAppointments" type="xs:int"/>
+          <xs:element name="totalAppointments" type="xs:int"/>
+          <xs:element name="totalPatients" type="xs:int"/>
+          <xs:element name="weeklyAppointments" type="med:LabelCountList"/>
+          <xs:element name="statusBreakdown" type="med:LabelCountList"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PublicStatistics">
+        <xs:sequence>
+          <xs:element name="totalDoctors" type="xs:int"/>
+          <xs:element name="totalPatients" type="xs:int"/>
+          <xs:element name="totalAppointments" type="xs:int"/>
+          <xs:element name="totalSpecializations" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="FieldError">
+        <xs:sequence>
+          <xs:element name="field" type="xs:string"/>
+          <xs:element name="message" type="xs:string"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ServiceFault">
+        <xs:sequence>
+          <xs:element name="code" type="xs:string"/>
+          <xs:element name="message" type="xs:string"/>
+          <xs:element name="fieldErrors" type="med:FieldErrorList" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <!-- ====================== List types ====================== -->
+      <xs:complexType name="DoctorList">
+        <xs:sequence>
+          <xs:element name="doctor" type="med:Doctor" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="PatientList">
+        <xs:sequence>
+          <xs:element name="patient" type="med:Patient" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SpecializationList">
+        <xs:sequence>
+          <xs:element name="specialization" type="med:Specialization" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="AppointmentList">
+        <xs:sequence>
+          <xs:element name="appointment" type="med:Appointment" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="SlotList">
+        <xs:sequence>
+          <xs:element name="slot" type="med:Slot" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="DayList">
+        <xs:sequence>
+          <xs:element name="day" type="med:DayOfWeek" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="BreakList">
+        <xs:sequence>
+          <xs:element name="break" type="med:Break" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="BlockedDateList">
+        <xs:sequence>
+          <xs:element name="blockedDate" type="med:BlockedDate" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="NotificationList">
+        <xs:sequence>
+          <xs:element name="notification" type="med:Notification" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="ActivityLogList">
+        <xs:sequence>
+          <xs:element name="log" type="med:ActivityLog" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="LabelCountList">
+        <xs:sequence>
+          <xs:element name="entry" type="med:LabelCount" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+      <xs:complexType name="FieldErrorList">
+        <xs:sequence>
+          <xs:element name="fieldError" type="med:FieldError" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <!-- ===================== Fault detail ===================== -->
+      <xs:element name="ServiceFault" type="med:ServiceFault"/>
+
+      <!-- ============ Request and response elements ============= -->
+      <!-- AuthenticationService.ValidateUser -->
+      <xs:element name="ValidateUserRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="recordLogin" type="xs:boolean" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ValidateUserResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="user" type="med:User"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AuthenticationService.RegisterPatient -->
+      <xs:element name="RegisterPatientRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="fullName" type="xs:string"/>
+            <xs:element name="phone" type="xs:string"/>
+            <xs:element name="dateOfBirth" type="med:DateString"/>
+            <xs:element name="gender" type="med:Gender"/>
+            <xs:element name="address" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegisterPatientResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="user" type="med:User"/>
+            <xs:element name="patient" type="med:Patient"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AuthenticationService.GetUserProfile -->
+      <xs:element name="GetUserProfileRequest">
+        <xs:complexType>
+          <xs:sequence/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetUserProfileResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="user" type="med:User"/>
+            <xs:element name="patient" type="med:Patient" minOccurs="0"/>
+            <xs:element name="doctor" type="med:Doctor" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AuthenticationService.UpdateUserProfile -->
+      <xs:element name="UpdateUserProfileRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="fullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="phone" type="xs:string" minOccurs="0"/>
+            <xs:element name="profileImage" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfileResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="user" type="med:User"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- DoctorService.GetAllDoctors -->
+      <xs:element name="GetAllDoctorsRequest">
+        <xs:complexType>
+          <xs:sequence/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAllDoctorsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="doctors" type="med:DoctorList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- DoctorService.GetDoctorById -->
+      <xs:element name="GetDoctorByIdRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetDoctorByIdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="doctor" type="med:Doctor"/>
+            <xs:element name="availability" type="med:Availability" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- DoctorService.SearchDoctors -->
+      <xs:element name="SearchDoctorsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="query" type="xs:string" minOccurs="0"/>
+            <xs:element name="specializationId" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SearchDoctorsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="doctors" type="med:DoctorList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- DoctorService.GetDoctorsBySpecialization -->
+      <xs:element name="GetDoctorsBySpecializationRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="specializationId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetDoctorsBySpecializationResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="doctors" type="med:DoctorList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- DoctorService.GetDoctorAvailability -->
+      <xs:element name="GetDoctorAvailabilityRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetDoctorAvailabilityResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="availability" type="med:Availability"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- DoctorService.AddDoctor -->
+      <xs:element name="AddDoctorRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="fullName" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="phone" type="xs:string"/>
+            <xs:element name="specializationId" type="xs:string"/>
+            <xs:element name="qualifications" type="xs:string"/>
+            <xs:element name="experience" type="xs:int"/>
+            <xs:element name="biography" type="xs:string" minOccurs="0"/>
+            <xs:element name="consultationFee" type="xs:decimal"/>
+            <xs:element name="profileImage" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AddDoctorResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="doctor" type="med:Doctor"/>
+            <xs:element name="passwordSetupLink" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- DoctorService.UpdateDoctor -->
+      <xs:element name="UpdateDoctorRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string"/>
+            <xs:element name="fullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="phone" type="xs:string" minOccurs="0"/>
+            <xs:element name="specializationId" type="xs:string" minOccurs="0"/>
+            <xs:element name="qualifications" type="xs:string" minOccurs="0"/>
+            <xs:element name="experience" type="xs:int" minOccurs="0"/>
+            <xs:element name="biography" type="xs:string" minOccurs="0"/>
+            <xs:element name="consultationFee" type="xs:decimal" minOccurs="0"/>
+            <xs:element name="profileImage" type="xs:string" minOccurs="0"/>
+            <xs:element name="accountStatus" type="med:AccountStatus" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateDoctorResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="doctor" type="med:Doctor"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- DoctorService.DeactivateDoctor -->
+      <xs:element name="DeactivateDoctorRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string"/>
+            <xs:element name="reason" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="DeactivateDoctorResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="doctor" type="med:Doctor"/>
+            <xs:element name="cancelledAppointments" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- PatientService.GetPatientById -->
+      <xs:element name="GetPatientByIdRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="patientId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPatientByIdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="patient" type="med:Patient"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- PatientService.UpdatePatient -->
+      <xs:element name="UpdatePatientRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="patientId" type="xs:string"/>
+            <xs:element name="fullName" type="xs:string" minOccurs="0"/>
+            <xs:element name="phone" type="xs:string" minOccurs="0"/>
+            <xs:element name="dateOfBirth" type="med:DateString" minOccurs="0"/>
+            <xs:element name="gender" type="med:Gender" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="accountStatus" type="med:AccountStatus" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdatePatientResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="patient" type="med:Patient"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- PatientService.GetPatientAppointments -->
+      <xs:element name="GetPatientAppointmentsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="patientId" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPatientAppointmentsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="appointments" type="med:AppointmentList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- PatientService.GetPatientAppointmentHistory -->
+      <xs:element name="GetPatientAppointmentHistoryRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="patientId" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPatientAppointmentHistoryResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="appointments" type="med:AppointmentList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.BookAppointment -->
+      <xs:element name="BookAppointmentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string"/>
+            <xs:element name="appointmentDate" type="med:DateString"/>
+            <xs:element name="appointmentTime" type="med:TimeString"/>
+            <xs:element name="reason" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BookAppointmentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="status" type="med:AppointmentStatus"/>
+            <xs:element name="appointment" type="med:Appointment"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.GetAppointmentById -->
+      <xs:element name="GetAppointmentByIdRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="appointmentId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAppointmentByIdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="appointment" type="med:Appointment"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.GetAllAppointments -->
+      <xs:element name="GetAllAppointmentsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="status" type="med:AppointmentStatus" minOccurs="0"/>
+            <xs:element name="doctorId" type="xs:string" minOccurs="0"/>
+            <xs:element name="patientId" type="xs:string" minOccurs="0"/>
+            <xs:element name="dateFrom" type="med:DateString" minOccurs="0"/>
+            <xs:element name="dateTo" type="med:DateString" minOccurs="0"/>
+            <xs:element name="query" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAllAppointmentsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="appointments" type="med:AppointmentList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.GetAppointmentsByPatient -->
+      <xs:element name="GetAppointmentsByPatientRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="patientId" type="xs:string"/>
+            <xs:element name="status" type="med:AppointmentStatus" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAppointmentsByPatientResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="appointments" type="med:AppointmentList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.GetAppointmentsByDoctor -->
+      <xs:element name="GetAppointmentsByDoctorRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string" minOccurs="0"/>
+            <xs:element name="status" type="med:AppointmentStatus" minOccurs="0"/>
+            <xs:element name="dateFrom" type="med:DateString" minOccurs="0"/>
+            <xs:element name="dateTo" type="med:DateString" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAppointmentsByDoctorResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="appointments" type="med:AppointmentList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.UpdateAppointment -->
+      <xs:element name="UpdateAppointmentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="appointmentDate" type="med:DateString" minOccurs="0"/>
+            <xs:element name="appointmentTime" type="med:TimeString" minOccurs="0"/>
+            <xs:element name="reason" type="xs:string" minOccurs="0"/>
+            <xs:element name="doctorNotes" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateAppointmentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="appointment" type="med:Appointment"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.CancelAppointment -->
+      <xs:element name="CancelAppointmentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="reason" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CancelAppointmentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="status" type="med:AppointmentStatus"/>
+            <xs:element name="appointment" type="med:Appointment"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.ConfirmAppointment -->
+      <xs:element name="ConfirmAppointmentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="appointmentId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmAppointmentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="status" type="med:AppointmentStatus"/>
+            <xs:element name="appointment" type="med:Appointment"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.RejectAppointment -->
+      <xs:element name="RejectAppointmentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="reason" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RejectAppointmentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="status" type="med:AppointmentStatus"/>
+            <xs:element name="appointment" type="med:Appointment"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.CompleteAppointment -->
+      <xs:element name="CompleteAppointmentRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="doctorNotes" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CompleteAppointmentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="status" type="med:AppointmentStatus"/>
+            <xs:element name="appointment" type="med:Appointment"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AppointmentService.MarkAppointmentNoShow -->
+      <xs:element name="MarkAppointmentNoShowRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="appointmentId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="MarkAppointmentNoShowResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="appointmentId" type="xs:string"/>
+            <xs:element name="status" type="med:AppointmentStatus"/>
+            <xs:element name="appointment" type="med:Appointment"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AvailabilityService.GetAvailableSlots -->
+      <xs:element name="GetAvailableSlotsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string"/>
+            <xs:element name="date" type="med:DateString"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAvailableSlotsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="doctorId" type="xs:string"/>
+            <xs:element name="date" type="med:DateString"/>
+            <xs:element name="working" type="xs:boolean"/>
+            <xs:element name="note" type="xs:string" minOccurs="0"/>
+            <xs:element name="appointmentDuration" type="xs:int"/>
+            <xs:element name="availableCount" type="xs:int"/>
+            <xs:element name="slots" type="med:SlotList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AvailabilityService.SetDoctorAvailability -->
+      <xs:element name="SetDoctorAvailabilityRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string" minOccurs="0"/>
+            <xs:element name="workingDays" type="med:DayList"/>
+            <xs:element name="startTime" type="med:TimeString"/>
+            <xs:element name="endTime" type="med:TimeString"/>
+            <xs:element name="appointmentDuration" type="xs:int"/>
+            <xs:element name="breaks" type="med:BreakList" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SetDoctorAvailabilityResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="availability" type="med:Availability"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AvailabilityService.UpdateDoctorAvailability -->
+      <xs:element name="UpdateDoctorAvailabilityRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string" minOccurs="0"/>
+            <xs:element name="workingDays" type="med:DayList" minOccurs="0"/>
+            <xs:element name="startTime" type="med:TimeString" minOccurs="0"/>
+            <xs:element name="endTime" type="med:TimeString" minOccurs="0"/>
+            <xs:element name="appointmentDuration" type="xs:int" minOccurs="0"/>
+            <xs:element name="breaks" type="med:BreakList" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateDoctorAvailabilityResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="availability" type="med:Availability"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AvailabilityService.BlockDoctorDate -->
+      <xs:element name="BlockDoctorDateRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string" minOccurs="0"/>
+            <xs:element name="date" type="med:DateString"/>
+            <xs:element name="reason" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="BlockDoctorDateResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="availability" type="med:Availability"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AvailabilityService.RemoveBlockedDate -->
+      <xs:element name="RemoveBlockedDateRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string" minOccurs="0"/>
+            <xs:element name="date" type="med:DateString"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RemoveBlockedDateResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="availability" type="med:Availability"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AdminService.GetDashboardStatistics -->
+      <xs:element name="GetDashboardStatisticsRequest">
+        <xs:complexType>
+          <xs:sequence/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetDashboardStatisticsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="statistics" type="med:DashboardStatistics"/>
+            <xs:element name="recentPatients" type="med:PatientList"/>
+            <xs:element name="recentAppointments" type="med:AppointmentList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AdminService.GetAllPatients -->
+      <xs:element name="GetAllPatientsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="query" type="xs:string" minOccurs="0"/>
+            <xs:element name="accountStatus" type="med:AccountStatus" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAllPatientsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="patients" type="med:PatientList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AdminService.AdminGetAllDoctors -->
+      <xs:element name="AdminGetAllDoctorsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="query" type="xs:string" minOccurs="0"/>
+            <xs:element name="specializationId" type="xs:string" minOccurs="0"/>
+            <xs:element name="accountStatus" type="med:AccountStatus" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="AdminGetAllDoctorsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="doctors" type="med:DoctorList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AdminService.ManageSpecializations -->
+      <xs:element name="ManageSpecializationsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="action" type="med:SpecializationAction"/>
+            <xs:element name="specializationId" type="xs:string" minOccurs="0"/>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="icon" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ManageSpecializationsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="specialization" type="med:Specialization" minOccurs="0"/>
+            <xs:element name="specializations" type="med:SpecializationList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AdminService.GetSystemActivityLogs -->
+      <xs:element name="GetSystemActivityLogsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="limit" type="xs:int" minOccurs="0"/>
+            <xs:element name="action" type="xs:string" minOccurs="0"/>
+            <xs:element name="query" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetSystemActivityLogsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="logs" type="med:ActivityLogList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AdminService.GetAppointmentAnalytics -->
+      <xs:element name="GetAppointmentAnalyticsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="dateFrom" type="med:DateString" minOccurs="0"/>
+            <xs:element name="dateTo" type="med:DateString" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetAppointmentAnalyticsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="totalAppointments" type="xs:int"/>
+            <xs:element name="completionRate" type="xs:decimal"/>
+            <xs:element name="cancellationRate" type="xs:decimal"/>
+            <xs:element name="noShowRate" type="xs:decimal"/>
+            <xs:element name="monthlyBookings" type="med:LabelCountList"/>
+            <xs:element name="statusBreakdown" type="med:LabelCountList"/>
+            <xs:element name="bySpecialization" type="med:LabelCountList"/>
+            <xs:element name="byDoctor" type="med:LabelCountList"/>
+            <xs:element name="byWeekday" type="med:LabelCountList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AdminService.GetPlatformSettings -->
+      <xs:element name="GetPlatformSettingsRequest">
+        <xs:complexType>
+          <xs:sequence/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPlatformSettingsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="settings" type="med:PlatformSettings"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- AdminService.UpdatePlatformSettings -->
+      <xs:element name="UpdatePlatformSettingsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="hospitalName" type="xs:string" minOccurs="0"/>
+            <xs:element name="tagline" type="xs:string" minOccurs="0"/>
+            <xs:element name="contactEmail" type="xs:string" minOccurs="0"/>
+            <xs:element name="contactPhone" type="xs:string" minOccurs="0"/>
+            <xs:element name="address" type="xs:string" minOccurs="0"/>
+            <xs:element name="openingHours" type="xs:string" minOccurs="0"/>
+            <xs:element name="maxAdvanceBookingDays" type="xs:int" minOccurs="0"/>
+            <xs:element name="minLeadTimeMinutes" type="xs:int" minOccurs="0"/>
+            <xs:element name="allowPatientRegistration" type="xs:boolean" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdatePlatformSettingsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="settings" type="med:PlatformSettings"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- SupportService.GetSpecializations -->
+      <xs:element name="GetSpecializationsRequest">
+        <xs:complexType>
+          <xs:sequence/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetSpecializationsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="specializations" type="med:SpecializationList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- SupportService.GetPublicStatistics -->
+      <xs:element name="GetPublicStatisticsRequest">
+        <xs:complexType>
+          <xs:sequence/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPublicStatisticsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="statistics" type="med:PublicStatistics"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- SupportService.GetNotifications -->
+      <xs:element name="GetNotificationsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="unreadOnly" type="xs:boolean" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetNotificationsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="unreadCount" type="xs:int"/>
+            <xs:element name="notifications" type="med:NotificationList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- SupportService.MarkNotificationRead -->
+      <xs:element name="MarkNotificationReadRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="notificationId" type="xs:string" minOccurs="0"/>
+            <xs:element name="all" type="xs:boolean" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="MarkNotificationReadResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="unreadCount" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- SupportService.GetDoctorPatients -->
+      <xs:element name="GetDoctorPatientsRequest">
+        <xs:complexType>
+          <xs:sequence/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetDoctorPatientsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="total" type="xs:int"/>
+            <xs:element name="patients" type="med:PatientList"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- SupportService.GetDoctorStatistics -->
+      <xs:element name="GetDoctorStatisticsRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="doctorId" type="xs:string" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetDoctorStatisticsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="statistics" type="med:DoctorStatistics"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <!-- SupportService.SubmitContactMessage -->
+      <xs:element name="SubmitContactMessageRequest">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="fullName" type="xs:string"/>
+            <xs:element name="email" type="xs:string"/>
+            <xs:element name="subject" type="xs:string"/>
+            <xs:element name="message" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SubmitContactMessageResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+            <xs:element name="reference" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+    </xs:schema>
+  </wsdl:types>
+
+  <!-- ========================= Messages ========================= -->
+  <wsdl:message name="ValidateUserInput">
+    <wsdl:part name="parameters" element="med:ValidateUserRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ValidateUserOutput">
+    <wsdl:part name="parameters" element="med:ValidateUserResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RegisterPatientInput">
+    <wsdl:part name="parameters" element="med:RegisterPatientRequest"/>
+  </wsdl:message>
+  <wsdl:message name="RegisterPatientOutput">
+    <wsdl:part name="parameters" element="med:RegisterPatientResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetUserProfileInput">
+    <wsdl:part name="parameters" element="med:GetUserProfileRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetUserProfileOutput">
+    <wsdl:part name="parameters" element="med:GetUserProfileResponse"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateUserProfileInput">
+    <wsdl:part name="parameters" element="med:UpdateUserProfileRequest"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateUserProfileOutput">
+    <wsdl:part name="parameters" element="med:UpdateUserProfileResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetAllDoctorsInput">
+    <wsdl:part name="parameters" element="med:GetAllDoctorsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAllDoctorsOutput">
+    <wsdl:part name="parameters" element="med:GetAllDoctorsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorByIdInput">
+    <wsdl:part name="parameters" element="med:GetDoctorByIdRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorByIdOutput">
+    <wsdl:part name="parameters" element="med:GetDoctorByIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SearchDoctorsInput">
+    <wsdl:part name="parameters" element="med:SearchDoctorsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SearchDoctorsOutput">
+    <wsdl:part name="parameters" element="med:SearchDoctorsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorsBySpecializationInput">
+    <wsdl:part name="parameters" element="med:GetDoctorsBySpecializationRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorsBySpecializationOutput">
+    <wsdl:part name="parameters" element="med:GetDoctorsBySpecializationResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorAvailabilityInput">
+    <wsdl:part name="parameters" element="med:GetDoctorAvailabilityRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorAvailabilityOutput">
+    <wsdl:part name="parameters" element="med:GetDoctorAvailabilityResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AddDoctorInput">
+    <wsdl:part name="parameters" element="med:AddDoctorRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AddDoctorOutput">
+    <wsdl:part name="parameters" element="med:AddDoctorResponse"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateDoctorInput">
+    <wsdl:part name="parameters" element="med:UpdateDoctorRequest"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateDoctorOutput">
+    <wsdl:part name="parameters" element="med:UpdateDoctorResponse"/>
+  </wsdl:message>
+  <wsdl:message name="DeactivateDoctorInput">
+    <wsdl:part name="parameters" element="med:DeactivateDoctorRequest"/>
+  </wsdl:message>
+  <wsdl:message name="DeactivateDoctorOutput">
+    <wsdl:part name="parameters" element="med:DeactivateDoctorResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientByIdInput">
+    <wsdl:part name="parameters" element="med:GetPatientByIdRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientByIdOutput">
+    <wsdl:part name="parameters" element="med:GetPatientByIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="UpdatePatientInput">
+    <wsdl:part name="parameters" element="med:UpdatePatientRequest"/>
+  </wsdl:message>
+  <wsdl:message name="UpdatePatientOutput">
+    <wsdl:part name="parameters" element="med:UpdatePatientResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientAppointmentsInput">
+    <wsdl:part name="parameters" element="med:GetPatientAppointmentsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientAppointmentsOutput">
+    <wsdl:part name="parameters" element="med:GetPatientAppointmentsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientAppointmentHistoryInput">
+    <wsdl:part name="parameters" element="med:GetPatientAppointmentHistoryRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientAppointmentHistoryOutput">
+    <wsdl:part name="parameters" element="med:GetPatientAppointmentHistoryResponse"/>
+  </wsdl:message>
+  <wsdl:message name="BookAppointmentInput">
+    <wsdl:part name="parameters" element="med:BookAppointmentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="BookAppointmentOutput">
+    <wsdl:part name="parameters" element="med:BookAppointmentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetAppointmentByIdInput">
+    <wsdl:part name="parameters" element="med:GetAppointmentByIdRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAppointmentByIdOutput">
+    <wsdl:part name="parameters" element="med:GetAppointmentByIdResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetAllAppointmentsInput">
+    <wsdl:part name="parameters" element="med:GetAllAppointmentsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAllAppointmentsOutput">
+    <wsdl:part name="parameters" element="med:GetAllAppointmentsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetAppointmentsByPatientInput">
+    <wsdl:part name="parameters" element="med:GetAppointmentsByPatientRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAppointmentsByPatientOutput">
+    <wsdl:part name="parameters" element="med:GetAppointmentsByPatientResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetAppointmentsByDoctorInput">
+    <wsdl:part name="parameters" element="med:GetAppointmentsByDoctorRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAppointmentsByDoctorOutput">
+    <wsdl:part name="parameters" element="med:GetAppointmentsByDoctorResponse"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateAppointmentInput">
+    <wsdl:part name="parameters" element="med:UpdateAppointmentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateAppointmentOutput">
+    <wsdl:part name="parameters" element="med:UpdateAppointmentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="CancelAppointmentInput">
+    <wsdl:part name="parameters" element="med:CancelAppointmentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="CancelAppointmentOutput">
+    <wsdl:part name="parameters" element="med:CancelAppointmentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ConfirmAppointmentInput">
+    <wsdl:part name="parameters" element="med:ConfirmAppointmentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ConfirmAppointmentOutput">
+    <wsdl:part name="parameters" element="med:ConfirmAppointmentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RejectAppointmentInput">
+    <wsdl:part name="parameters" element="med:RejectAppointmentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="RejectAppointmentOutput">
+    <wsdl:part name="parameters" element="med:RejectAppointmentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="CompleteAppointmentInput">
+    <wsdl:part name="parameters" element="med:CompleteAppointmentRequest"/>
+  </wsdl:message>
+  <wsdl:message name="CompleteAppointmentOutput">
+    <wsdl:part name="parameters" element="med:CompleteAppointmentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="MarkAppointmentNoShowInput">
+    <wsdl:part name="parameters" element="med:MarkAppointmentNoShowRequest"/>
+  </wsdl:message>
+  <wsdl:message name="MarkAppointmentNoShowOutput">
+    <wsdl:part name="parameters" element="med:MarkAppointmentNoShowResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetAvailableSlotsInput">
+    <wsdl:part name="parameters" element="med:GetAvailableSlotsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAvailableSlotsOutput">
+    <wsdl:part name="parameters" element="med:GetAvailableSlotsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SetDoctorAvailabilityInput">
+    <wsdl:part name="parameters" element="med:SetDoctorAvailabilityRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SetDoctorAvailabilityOutput">
+    <wsdl:part name="parameters" element="med:SetDoctorAvailabilityResponse"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateDoctorAvailabilityInput">
+    <wsdl:part name="parameters" element="med:UpdateDoctorAvailabilityRequest"/>
+  </wsdl:message>
+  <wsdl:message name="UpdateDoctorAvailabilityOutput">
+    <wsdl:part name="parameters" element="med:UpdateDoctorAvailabilityResponse"/>
+  </wsdl:message>
+  <wsdl:message name="BlockDoctorDateInput">
+    <wsdl:part name="parameters" element="med:BlockDoctorDateRequest"/>
+  </wsdl:message>
+  <wsdl:message name="BlockDoctorDateOutput">
+    <wsdl:part name="parameters" element="med:BlockDoctorDateResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RemoveBlockedDateInput">
+    <wsdl:part name="parameters" element="med:RemoveBlockedDateRequest"/>
+  </wsdl:message>
+  <wsdl:message name="RemoveBlockedDateOutput">
+    <wsdl:part name="parameters" element="med:RemoveBlockedDateResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetDashboardStatisticsInput">
+    <wsdl:part name="parameters" element="med:GetDashboardStatisticsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetDashboardStatisticsOutput">
+    <wsdl:part name="parameters" element="med:GetDashboardStatisticsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetAllPatientsInput">
+    <wsdl:part name="parameters" element="med:GetAllPatientsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAllPatientsOutput">
+    <wsdl:part name="parameters" element="med:GetAllPatientsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetAllDoctorsInput">
+    <wsdl:part name="parameters" element="med:AdminGetAllDoctorsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="AdminGetAllDoctorsOutput">
+    <wsdl:part name="parameters" element="med:AdminGetAllDoctorsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ManageSpecializationsInput">
+    <wsdl:part name="parameters" element="med:ManageSpecializationsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="ManageSpecializationsOutput">
+    <wsdl:part name="parameters" element="med:ManageSpecializationsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetSystemActivityLogsInput">
+    <wsdl:part name="parameters" element="med:GetSystemActivityLogsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetSystemActivityLogsOutput">
+    <wsdl:part name="parameters" element="med:GetSystemActivityLogsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetAppointmentAnalyticsInput">
+    <wsdl:part name="parameters" element="med:GetAppointmentAnalyticsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetAppointmentAnalyticsOutput">
+    <wsdl:part name="parameters" element="med:GetAppointmentAnalyticsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetPlatformSettingsInput">
+    <wsdl:part name="parameters" element="med:GetPlatformSettingsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetPlatformSettingsOutput">
+    <wsdl:part name="parameters" element="med:GetPlatformSettingsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="UpdatePlatformSettingsInput">
+    <wsdl:part name="parameters" element="med:UpdatePlatformSettingsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="UpdatePlatformSettingsOutput">
+    <wsdl:part name="parameters" element="med:UpdatePlatformSettingsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetSpecializationsInput">
+    <wsdl:part name="parameters" element="med:GetSpecializationsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetSpecializationsOutput">
+    <wsdl:part name="parameters" element="med:GetSpecializationsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetPublicStatisticsInput">
+    <wsdl:part name="parameters" element="med:GetPublicStatisticsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetPublicStatisticsOutput">
+    <wsdl:part name="parameters" element="med:GetPublicStatisticsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetNotificationsInput">
+    <wsdl:part name="parameters" element="med:GetNotificationsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetNotificationsOutput">
+    <wsdl:part name="parameters" element="med:GetNotificationsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="MarkNotificationReadInput">
+    <wsdl:part name="parameters" element="med:MarkNotificationReadRequest"/>
+  </wsdl:message>
+  <wsdl:message name="MarkNotificationReadOutput">
+    <wsdl:part name="parameters" element="med:MarkNotificationReadResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorPatientsInput">
+    <wsdl:part name="parameters" element="med:GetDoctorPatientsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorPatientsOutput">
+    <wsdl:part name="parameters" element="med:GetDoctorPatientsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorStatisticsInput">
+    <wsdl:part name="parameters" element="med:GetDoctorStatisticsRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetDoctorStatisticsOutput">
+    <wsdl:part name="parameters" element="med:GetDoctorStatisticsResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SubmitContactMessageInput">
+    <wsdl:part name="parameters" element="med:SubmitContactMessageRequest"/>
+  </wsdl:message>
+  <wsdl:message name="SubmitContactMessageOutput">
+    <wsdl:part name="parameters" element="med:SubmitContactMessageResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ServiceFaultMessage">
+    <wsdl:part name="fault" element="med:ServiceFault"/>
+  </wsdl:message>
+
+  <!-- ========================= Port type ======================== -->
+  <wsdl:portType name="MedicalAppointmentPortType">
+    <wsdl:operation name="ValidateUser">
+      <wsdl:documentation>[AuthenticationService] Verifies the Firebase ID token sent in the HTTP Authorization header and returns the server-side identity and role. Used for role-based redirection after sign-in. Access: any signed-in user.</wsdl:documentation>
+      <wsdl:input message="med:ValidateUserInput"/>
+      <wsdl:output message="med:ValidateUserOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterPatient">
+      <wsdl:documentation>[AuthenticationService] Creates the patient profile for a freshly created Firebase Authentication account. The role is always set to &quot;patient&quot; by the server. Access: a signed-in Firebase user without a profile yet.</wsdl:documentation>
+      <wsdl:input message="med:RegisterPatientInput"/>
+      <wsdl:output message="med:RegisterPatientOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserProfile">
+      <wsdl:documentation>[AuthenticationService] Returns the profile of the signed-in user together with the linked patient or doctor record. Access: any signed-in user.</wsdl:documentation>
+      <wsdl:input message="med:GetUserProfileInput"/>
+      <wsdl:output message="med:GetUserProfileOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfile">
+      <wsdl:documentation>[AuthenticationService] Updates the basic account details (name, phone, profile image) of the signed-in user. Access: any signed-in user.</wsdl:documentation>
+      <wsdl:input message="med:UpdateUserProfileInput"/>
+      <wsdl:output message="med:UpdateUserProfileOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDoctors">
+      <wsdl:documentation>[DoctorService] Lists every active doctor. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:GetAllDoctorsInput"/>
+      <wsdl:output message="med:GetAllDoctorsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorById">
+      <wsdl:documentation>[DoctorService] Returns one doctor with the weekly availability. Inactive doctors are only visible to administrators and to the doctor themself. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:GetDoctorByIdInput"/>
+      <wsdl:output message="med:GetDoctorByIdOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="SearchDoctors">
+      <wsdl:documentation>[DoctorService] Searches active doctors by name, qualification or specialization name, optionally restricted to one specialization. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:SearchDoctorsInput"/>
+      <wsdl:output message="med:SearchDoctorsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorsBySpecialization">
+      <wsdl:documentation>[DoctorService] Lists the active doctors of one specialization. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:GetDoctorsBySpecializationInput"/>
+      <wsdl:output message="med:GetDoctorsBySpecializationOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorAvailability">
+      <wsdl:documentation>[DoctorService] Returns the working days, working hours, slot duration, breaks and blocked dates of a doctor. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:GetDoctorAvailabilityInput"/>
+      <wsdl:output message="med:GetDoctorAvailabilityOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="AddDoctor">
+      <wsdl:documentation>[DoctorService] Creates a doctor account (Firebase Authentication user, role and profile). No password travels over SOAP: the response contains a one-time link the doctor uses to choose a password. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:AddDoctorInput"/>
+      <wsdl:output message="med:AddDoctorOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDoctor">
+      <wsdl:documentation>[DoctorService] Updates a doctor profile. Administrators may change every field; a doctor may only change their own phone, biography, qualifications and profile image. Access: admin, doctor.</wsdl:documentation>
+      <wsdl:input message="med:UpdateDoctorInput"/>
+      <wsdl:output message="med:UpdateDoctorOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="DeactivateDoctor">
+      <wsdl:documentation>[DoctorService] Deactivates a doctor: the account can no longer sign in, the doctor disappears from the public directory and all upcoming appointments are cancelled with a notification to each patient. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:DeactivateDoctorInput"/>
+      <wsdl:output message="med:DeactivateDoctorOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetPatientById">
+      <wsdl:documentation>[PatientService] Returns a patient record. Patients can read only their own record; doctors only patients who have an appointment with them. Access: patient, doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:GetPatientByIdInput"/>
+      <wsdl:output message="med:GetPatientByIdOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePatient">
+      <wsdl:documentation>[PatientService] Updates a patient record. Only administrators may change accountStatus. Access: patient, admin.</wsdl:documentation>
+      <wsdl:input message="med:UpdatePatientInput"/>
+      <wsdl:output message="med:UpdatePatientOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetPatientAppointments">
+      <wsdl:documentation>[PatientService] Upcoming appointments (PENDING or CONFIRMED and not yet finished) of a patient. patientId defaults to the caller. Access: patient, admin.</wsdl:documentation>
+      <wsdl:input message="med:GetPatientAppointmentsInput"/>
+      <wsdl:output message="med:GetPatientAppointmentsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetPatientAppointmentHistory">
+      <wsdl:documentation>[PatientService] Past and closed appointments (completed, cancelled, rejected, no-show or already elapsed) of a patient. patientId defaults to the caller. Access: patient, admin.</wsdl:documentation>
+      <wsdl:input message="med:GetPatientAppointmentHistoryInput"/>
+      <wsdl:output message="med:GetPatientAppointmentHistoryOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="BookAppointment">
+      <wsdl:documentation>[AppointmentService] Books a slot for the signed-in patient. The slot is validated against the doctor availability and reserved inside a Firestore transaction, so two patients can never obtain the same slot. Access: patient.</wsdl:documentation>
+      <wsdl:input message="med:BookAppointmentInput"/>
+      <wsdl:output message="med:BookAppointmentOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentById">
+      <wsdl:documentation>[AppointmentService] Returns one appointment. Patients and doctors can only read appointments they take part in. Access: patient, doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:GetAppointmentByIdInput"/>
+      <wsdl:output message="med:GetAppointmentByIdOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAppointments">
+      <wsdl:documentation>[AppointmentService] Lists all appointments with optional filters. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:GetAllAppointmentsInput"/>
+      <wsdl:output message="med:GetAllAppointmentsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentsByPatient">
+      <wsdl:documentation>[AppointmentService] Lists every appointment of a patient, optionally filtered by status. Access: patient, admin.</wsdl:documentation>
+      <wsdl:input message="med:GetAppointmentsByPatientInput"/>
+      <wsdl:output message="med:GetAppointmentsByPatientOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentsByDoctor">
+      <wsdl:documentation>[AppointmentService] Lists the appointments of a doctor, optionally filtered by status and date range. doctorId defaults to the calling doctor. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:GetAppointmentsByDoctorInput"/>
+      <wsdl:output message="med:GetAppointmentsByDoctorOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAppointment">
+      <wsdl:documentation>[AppointmentService] Updates an open appointment. Patients and administrators may change the reason or move it to another free slot (which returns it to PENDING); the doctor may record notes. Access: patient, doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:UpdateAppointmentInput"/>
+      <wsdl:output message="med:UpdateAppointmentOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="CancelAppointment">
+      <wsdl:documentation>[AppointmentService] Cancels a PENDING or CONFIRMED appointment and frees the slot. Access: patient, doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:CancelAppointmentInput"/>
+      <wsdl:output message="med:CancelAppointmentOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmAppointment">
+      <wsdl:documentation>[AppointmentService] Accepts a PENDING appointment request. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:ConfirmAppointmentInput"/>
+      <wsdl:output message="med:ConfirmAppointmentOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="RejectAppointment">
+      <wsdl:documentation>[AppointmentService] Rejects a PENDING appointment request with a reason and frees the slot. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:RejectAppointmentInput"/>
+      <wsdl:output message="med:RejectAppointmentOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="CompleteAppointment">
+      <wsdl:documentation>[AppointmentService] Marks a CONFIRMED appointment whose start time has passed as COMPLETED. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:CompleteAppointmentInput"/>
+      <wsdl:output message="med:CompleteAppointmentOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="MarkAppointmentNoShow">
+      <wsdl:documentation>[AppointmentService] Marks a CONFIRMED appointment whose start time has passed as NO_SHOW (the patient did not attend). Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:MarkAppointmentNoShowInput"/>
+      <wsdl:output message="med:MarkAppointmentNoShowOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableSlots">
+      <wsdl:documentation>[AvailabilityService] Generates the slots of a doctor for one date and flags each as AVAILABLE, BOOKED or PAST. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:GetAvailableSlotsInput"/>
+      <wsdl:output message="med:GetAvailableSlotsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="SetDoctorAvailability">
+      <wsdl:documentation>[AvailabilityService] Replaces the weekly schedule of a doctor (working days, hours, slot duration and breaks). Blocked dates are kept. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:SetDoctorAvailabilityInput"/>
+      <wsdl:output message="med:SetDoctorAvailabilityOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDoctorAvailability">
+      <wsdl:documentation>[AvailabilityService] Partially updates the weekly schedule of a doctor; omitted elements keep their current value. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:UpdateDoctorAvailabilityInput"/>
+      <wsdl:output message="med:UpdateDoctorAvailabilityOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="BlockDoctorDate">
+      <wsdl:documentation>[AvailabilityService] Marks a date as unavailable. Refused while the doctor still has open appointments on that date. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:BlockDoctorDateInput"/>
+      <wsdl:output message="med:BlockDoctorDateOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveBlockedDate">
+      <wsdl:documentation>[AvailabilityService] Makes a previously blocked date bookable again. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:RemoveBlockedDateInput"/>
+      <wsdl:output message="med:RemoveBlockedDateOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDashboardStatistics">
+      <wsdl:documentation>[AdminService] Headline counters for the administrator dashboard plus the latest registrations and appointments. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:GetDashboardStatisticsInput"/>
+      <wsdl:output message="med:GetDashboardStatisticsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllPatients">
+      <wsdl:documentation>[AdminService] Lists patients with optional text search and status filter. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:GetAllPatientsInput"/>
+      <wsdl:output message="med:GetAllPatientsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetAllDoctors">
+      <wsdl:documentation>[AdminService] AdminService.GetAllDoctors — lists doctors including inactive ones and private contact details. (Named AdminGetAllDoctors on the wire because operation names must be unique within a WSDL port type.) Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:AdminGetAllDoctorsInput"/>
+      <wsdl:output message="med:AdminGetAllDoctorsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="ManageSpecializations">
+      <wsdl:documentation>[AdminService] Adds, updates or deletes a specialization. A specialization referenced by an active doctor cannot be deleted. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:ManageSpecializationsInput"/>
+      <wsdl:output message="med:ManageSpecializationsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetSystemActivityLogs">
+      <wsdl:documentation>[AdminService] Returns the most recent audit log entries, newest first. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:GetSystemActivityLogsInput"/>
+      <wsdl:output message="med:GetSystemActivityLogsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentAnalytics">
+      <wsdl:documentation>[AdminService] Aggregated appointment analytics for reports: bookings per month, per status, per specialization, per doctor and per weekday. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:GetAppointmentAnalyticsInput"/>
+      <wsdl:output message="med:GetAppointmentAnalyticsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlatformSettings">
+      <wsdl:documentation>[AdminService] Public platform settings: hospital contact details, timezone and booking rules. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:GetPlatformSettingsInput"/>
+      <wsdl:output message="med:GetPlatformSettingsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlatformSettings">
+      <wsdl:documentation>[AdminService] Updates the platform settings. Access: admin.</wsdl:documentation>
+      <wsdl:input message="med:UpdatePlatformSettingsInput"/>
+      <wsdl:output message="med:UpdatePlatformSettingsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpecializations">
+      <wsdl:documentation>[SupportService] Lists the medical specializations with the number of active doctors in each. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:GetSpecializationsInput"/>
+      <wsdl:output message="med:GetSpecializationsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetPublicStatistics">
+      <wsdl:documentation>[SupportService] Anonymous headline numbers shown on the public website. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:GetPublicStatisticsInput"/>
+      <wsdl:output message="med:GetPublicStatisticsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetNotifications">
+      <wsdl:documentation>[SupportService] Notifications of the signed-in user, newest first. Access: any signed-in user.</wsdl:documentation>
+      <wsdl:input message="med:GetNotificationsInput"/>
+      <wsdl:output message="med:GetNotificationsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="MarkNotificationRead">
+      <wsdl:documentation>[SupportService] Marks one notification (notificationId) or all notifications (all=true) of the signed-in user as read. Access: any signed-in user.</wsdl:documentation>
+      <wsdl:input message="med:MarkNotificationReadInput"/>
+      <wsdl:output message="med:MarkNotificationReadOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorPatients">
+      <wsdl:documentation>[SupportService] Patients who have (or had) at least one appointment with the calling doctor. Access: doctor.</wsdl:documentation>
+      <wsdl:input message="med:GetDoctorPatientsInput"/>
+      <wsdl:output message="med:GetDoctorPatientsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorStatistics">
+      <wsdl:documentation>[SupportService] Appointment counters and the weekly workload of a doctor. doctorId defaults to the calling doctor. Access: doctor, admin.</wsdl:documentation>
+      <wsdl:input message="med:GetDoctorStatisticsInput"/>
+      <wsdl:output message="med:GetDoctorStatisticsOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitContactMessage">
+      <wsdl:documentation>[SupportService] Stores a message sent through the public contact form. Access: public (no token required).</wsdl:documentation>
+      <wsdl:input message="med:SubmitContactMessageInput"/>
+      <wsdl:output message="med:SubmitContactMessageOutput"/>
+      <wsdl:fault name="ServiceFault" message="med:ServiceFaultMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <!-- ========================== Binding ========================= -->
+  <wsdl:binding name="MedicalAppointmentSoapBinding" type="med:MedicalAppointmentPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ValidateUser">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/ValidateUser" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterPatient">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/RegisterPatient" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserProfile">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetUserProfile" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfile">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/UpdateUserProfile" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDoctors">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetAllDoctors" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorById">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetDoctorById" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SearchDoctors">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/SearchDoctors" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorsBySpecialization">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetDoctorsBySpecialization" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorAvailability">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetDoctorAvailability" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AddDoctor">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/AddDoctor" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDoctor">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/UpdateDoctor" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeactivateDoctor">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/DeactivateDoctor" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPatientById">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetPatientById" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePatient">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/UpdatePatient" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPatientAppointments">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetPatientAppointments" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPatientAppointmentHistory">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetPatientAppointmentHistory" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="BookAppointment">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/BookAppointment" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentById">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetAppointmentById" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAppointments">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetAllAppointments" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentsByPatient">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetAppointmentsByPatient" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentsByDoctor">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetAppointmentsByDoctor" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAppointment">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/UpdateAppointment" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CancelAppointment">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/CancelAppointment" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmAppointment">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/ConfirmAppointment" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RejectAppointment">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/RejectAppointment" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CompleteAppointment">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/CompleteAppointment" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="MarkAppointmentNoShow">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/MarkAppointmentNoShow" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailableSlots">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetAvailableSlots" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SetDoctorAvailability">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/SetDoctorAvailability" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDoctorAvailability">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/UpdateDoctorAvailability" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="BlockDoctorDate">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/BlockDoctorDate" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveBlockedDate">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/RemoveBlockedDate" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetDashboardStatistics">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetDashboardStatistics" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllPatients">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetAllPatients" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AdminGetAllDoctors">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/AdminGetAllDoctors" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ManageSpecializations">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/ManageSpecializations" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSystemActivityLogs">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetSystemActivityLogs" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppointmentAnalytics">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetAppointmentAnalytics" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlatformSettings">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetPlatformSettings" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlatformSettings">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/UpdatePlatformSettings" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSpecializations">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetSpecializations" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPublicStatistics">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetPublicStatistics" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetNotifications">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetNotifications" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="MarkNotificationRead">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/MarkNotificationRead" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorPatients">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetDoctorPatients" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetDoctorStatistics">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/GetDoctorStatistics" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SubmitContactMessage">
+      <soap:operation soapAction="http://medicalappointment.example.com/soap/SubmitContactMessage" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <!-- ========================== Service ========================= -->
+  <wsdl:service name="MedicalAppointmentService">
+    <wsdl:documentation>Medical appointment booking, scheduling and hospital administration.</wsdl:documentation>
+    <wsdl:port name="MedicalAppointmentPort" binding="med:MedicalAppointmentSoapBinding">
+      <soap:address location="http://localhost:5050/soap/medicalAppointmentService"/>
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>

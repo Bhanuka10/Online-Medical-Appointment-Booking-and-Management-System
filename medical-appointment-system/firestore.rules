@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// ---------------------------------------------------------------------------
+// Firestore security rules - Medical Appointment Booking System
+//
+// Architecture rule: the browser NEVER talks to Firestore directly.
+// Every read and write goes   React -> SOAP service -> Firebase Admin SDK.
+//
+// The Admin SDK used by the backend bypasses these rules, so the safest
+// possible configuration for client access is to deny everything. With these
+// rules a user who extracts the public Firebase web config from the frontend
+// still cannot read or change a single document, and therefore cannot bypass
+// the business rules enforced by the SOAP service (role checks, slot
+// validation, double-booking prevention, appointment state machine).
+// ---------------------------------------------------------------------------
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
