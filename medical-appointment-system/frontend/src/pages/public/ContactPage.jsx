@@ -252,6 +252,7 @@ export default function ContactPage() {
                     label="Full name"
                     required
                     autoComplete="name"
+                    placeholder="e.g. Jane Smith"
                     error={errors.fullName?.message}
                     {...register('fullName')}
                   />
@@ -260,6 +261,7 @@ export default function ContactPage() {
                     type="email"
                     required
                     autoComplete="email"
+                    placeholder="you@example.com"
                     error={errors.email?.message}
                     {...register('email')}
                   />
@@ -267,6 +269,7 @@ export default function ContactPage() {
                     label="Subject"
                     required
                     wrapperClassName="sm:col-span-2"
+                    placeholder="What can we help you with?"
                     error={errors.subject?.message}
                     {...register('subject')}
                   />
@@ -276,6 +279,7 @@ export default function ContactPage() {
                     rows={6}
                     maxLength={2000}
                     wrapperClassName="sm:col-span-2"
+                    placeholder="Share a few details so our team can point you in the right direction."
                     hint="Please do not include detailed medical information."
                     error={errors.message?.message}
                     {...register('message')}
