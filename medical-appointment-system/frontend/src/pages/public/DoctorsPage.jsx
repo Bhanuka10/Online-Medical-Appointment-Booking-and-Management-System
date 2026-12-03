@@ -1,7 +1,10 @@
+import { useLocation } from 'react-router-dom';
 import { DoctorDirectory } from '../../components/doctors/DoctorDirectory';
 
 /** Public doctor directory (SOAP: SearchDoctors, GetSpecializations). */
 export default function DoctorsPage() {
+  const location = useLocation();
+
   return (
     <>
       <section className="relative overflow-hidden border-b border-line bg-gradient-to-br from-primary-50 via-white to-secondary-50">
@@ -17,7 +20,7 @@ export default function DoctorsPage() {
         </div>
       </section>
       <section className="container-page py-10">
-        <DoctorDirectory />
+        <DoctorDirectory key={location.state?.navSearchKey || 'default'} />
       </section>
     </>
   );
