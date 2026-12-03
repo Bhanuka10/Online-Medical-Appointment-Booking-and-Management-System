@@ -207,9 +207,11 @@ export default function ContactPage() {
                 </p>
                 <a
                   href="tel:1990"
-                  className="mt-3 inline-flex items-center gap-2 rounded-lg bg-red-700 px-3.5 py-2 text-sm font-bold text-white transition-colors hover:bg-red-800"
+                  className="mt-4 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl border-2 border-red-700 bg-white px-5 py-3 text-base font-bold text-red-800 shadow-md shadow-red-900/10 transition-all hover:-translate-y-0.5 hover:bg-red-700 hover:text-white hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
                 >
-                  Call 1990 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <Phone className="h-5 w-5" aria-hidden="true" />
+                  Call 1990
+                  <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                 </a>
               </div>
             </div>
