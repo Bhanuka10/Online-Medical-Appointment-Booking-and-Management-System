@@ -195,9 +195,9 @@ export default function ContactPage() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-5 sm:p-6">
+          <div className="rounded-2xl border border-red-200 bg-white p-5 shadow-card sm:p-6">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-red-700 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700 ring-1 ring-red-100 ring-inset">
                 <Phone className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>

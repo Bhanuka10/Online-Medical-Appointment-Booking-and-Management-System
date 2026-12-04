@@ -33,7 +33,13 @@ export default function MyAppointmentsPage() {
       <Button size="sm" variant="outline" icon={Eye} onClick={() => details.show(appointment)}>
         Details
       </Button>
-      <Button size="sm" variant="subtle" icon={RotateCcw} onClick={() => reschedule.show(appointment)}>
+      <Button
+        size="sm"
+        variant="subtle"
+        icon={RotateCcw}
+        className="border border-primary-300 hover:border-primary-400"
+        onClick={() => reschedule.show(appointment)}
+      >
         Reschedule
       </Button>
       <Button size="sm" variant="dangerOutline" icon={CalendarX2} onClick={() => cancel.show(appointment)}>
