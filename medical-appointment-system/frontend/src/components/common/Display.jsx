@@ -107,7 +107,7 @@ export function Avatar({ name = '', src, size = 'md', square = false, className 
 
 export function Card({ className, padded = true, children, ...props }) {
   return (
-    <div className={cn('rounded-2xl border border-line bg-white shadow-card', padded && 'p-5 sm:p-6', className)} {...props}>
+    <div className={cn('rounded-2xl border border-white/80 bg-white/95 shadow-card backdrop-blur-sm', padded && 'p-5 sm:p-6', className)} {...props}>
       {children}
     </div>
   );
@@ -140,7 +140,18 @@ const STAT_TONES = {
 export function StatCard({ label, value, icon: Icon, tone = 'blue', hint, loading = false }) {
   return (
     <motion.div
-      className="rounded-2xl border border-line bg-white p-5 shadow-card"
+      className={cn(
+        'rounded-2xl border border-white/80 bg-gradient-to-br p-5 shadow-card',
+        {
+          blue: 'from-white via-white to-primary-50/80',
+          teal: 'from-white via-white to-secondary-50/85',
+          green: 'from-white via-white to-emerald-50/80',
+          amber: 'from-white via-white to-amber-50/85',
+          red: 'from-white via-white to-red-50/80',
+          violet: 'from-white via-white to-violet-50/80',
+          slate: 'from-white via-white to-slate-100/90',
+        }[tone] || 'from-white via-white to-primary-50/80',
+      )}
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}

@@ -235,7 +235,7 @@ function DashboardShell() {
   };
 
   return (
-    <div className="flex min-h-screen bg-canvas">
+    <div className="dashboard-canvas flex min-h-screen">
       {/* Desktop sidebar */}
       <motion.aside
         className="sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-white lg:flex"
@@ -308,7 +308,7 @@ function DashboardShell() {
         </header>
 
         <main className="relative flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div className="pointer-events-none absolute inset-0 bg-[url('/images/medical-pattern.svg')] bg-[length:220px_220px] opacity-[0.03]" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 bg-[url('/images/medical-pattern.svg')] bg-[length:220px_220px] opacity-[0.045]" aria-hidden="true" />
           <div className="relative mx-auto w-full max-w-7xl">
             <PageTransition>
               <Outlet />

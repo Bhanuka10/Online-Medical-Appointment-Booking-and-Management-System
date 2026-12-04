@@ -207,7 +207,7 @@ export function PublicLayout() {
       </a>
       <TopBar />
       <Navbar />
-      <main id="main" className="flex-1">
+      <main id="main" className="public-canvas flex-1">
         <PageTransition>
           <Outlet />
         </PageTransition>
