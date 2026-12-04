@@ -26,16 +26,16 @@ export function AuthLayout() {
             CARE THAT FITS YOUR LIFE
           </span>
           <h2 className="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-slate-900 xl:text-5xl">
-            Your health deserves a simpler way forward.
+            Your Health, Your Time, Your Care.
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-slate-600">
             Book appointments with the right doctor and manage every visit from one place.
           </p>
           <ul className="mt-9 space-y-3">
             {POINTS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-center gap-4 rounded-2xl border border-white/80 bg-white/75 p-4 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.35)] backdrop-blur-sm">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary-50 text-secondary-700 ring-1 ring-secondary-100">
-                  <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+              <li key={title} className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.28)]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-md shadow-primary-600/20">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span>
                   <span className="block font-bold text-slate-800">{title}</span>
