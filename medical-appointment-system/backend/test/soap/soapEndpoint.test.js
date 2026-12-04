@@ -198,6 +198,13 @@ describe('Authentication and authorization', () => {
     assert.equal(result.code, 'UNAUTHENTICATED');
   });
 
+  test('a public operation ignores a stale or invalid token', async () => {
+    const result = await call('GetSpecializations', {}, 'not-a-real-token');
+    assert.equal(result.status, 200);
+    assert.equal(result.fault, false);
+    assert.equal(first(result.xml, 'success'), 'true');
+  });
+
   test('a patient cannot call administrator operations', async () => {
     const result = await call('GetDashboardStatistics', {}, tokens.patient);
     assert.equal(result.code, 'FORBIDDEN');

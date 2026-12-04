@@ -18,6 +18,7 @@
  */
 import { auth } from '../../config/firebase.js';
 import { userRepository } from '../../repositories/userRepository.js';
+import { operations } from '../definitions/contract.js';
 import { errors } from '../../utils/errors.js';
 import { sendFault } from '../faults.js';
 import { logger } from '../../utils/logger.js';
@@ -32,6 +33,12 @@ const REJECTED_TOKEN_CODES = new Set([
 
 export async function authenticate(req, res, next) {
   if (req.method !== 'POST') return next(); // WSDL download
+
+  // A stale browser token must not make an otherwise public operation fail.
+  if (operations[req.soapOperation]?.access === 'public') {
+    req.auth = null;
+    return next();
+  }
 
   const header = req.headers.authorization;
   if (!header) {
