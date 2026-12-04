@@ -94,6 +94,11 @@ function assertPatientIsFree({ patientAppointments, slot, ignoreAppointmentId })
   }
 }
 
+/**
+ * Loads a doctor and makes sure the doctor can take bookings.
+ * Missing or non-ACTIVE doctors are treated as "not found",
+ * so patients cannot book with a disabled account.
+ */
 async function loadBookableDoctor(doctorId) {
   const doctor = await doctorRepository.get(doctorId);
   if (!doctor || doctor.accountStatus !== 'ACTIVE') throw errors.notFound('Doctor');
