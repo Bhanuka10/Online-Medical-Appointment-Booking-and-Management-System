@@ -6,6 +6,7 @@ const base = createRepository('specializations');
 export const specializationRepository = {
   ...base,
 
+  /** Returns all specializations sorted alphabetically by name (A to Z). */
   async listSorted() {
     const items = await base.list();
     return items.sort((a, b) => a.name.localeCompare(b.name));
