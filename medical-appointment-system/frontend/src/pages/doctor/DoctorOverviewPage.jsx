@@ -51,9 +51,12 @@ export default function DoctorOverviewPage() {
   const workflow = useAppointmentWorkflow(refreshAll);
 
   const s = stats.data?.statistics;
-
+  // Today's list: keep only appointments that still hold a time slot
+  // (for example, not cancelled), then show the earliest first.
   const todays = (todayList.data?.appointments || []).filter(holdsSlot).sort(byStartAscending);
 
+  // Pending requests: copy the array first so we do not change the original data,
+  // then sort by start time.
   const requests = [...(pending.data?.appointments || [])].sort(byStartAscending);
   const lastName = (user?.fullName || '').replace(/^Dr\.?\s*/i, '').split(' ').slice(-1)[0];
 
