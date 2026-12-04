@@ -1,0 +1,8 @@
+# Glossary
+
+- **MediBook** - the name of this appointment system.
+- **SOAP** - the web service style used for all business operations.
+- **Firebase Emulator Suite** - tools that run Firebase on your own computer.
+- **Seed script** - a script that loads demo data into the database.
+- **Specialization** - a medical field, for example Cardiology.
+- **Slot** - one bookable time period in a doctor's schedule.
