@@ -71,6 +71,12 @@ function resolveSlot({ availability, date, time, appointments, settings, at }) {
   return { startTime: slot.startTime, endTime: slot.endTime, startAt, endAt: zonedToUtc(date, slot.endTime) };
 }
 
+/**
+ * Checks that the patient has no other open appointment that overlaps
+ * with the chosen slot on the same day.
+ * When rescheduling, `ignoreAppointmentId` skips the appointment being moved,
+ * so it does not clash with itself.
+ */
 function assertPatientIsFree({ patientAppointments, slot, ignoreAppointmentId }) {
   const start = timeToMinutes(slot.startTime);
   const end = timeToMinutes(slot.endTime);
