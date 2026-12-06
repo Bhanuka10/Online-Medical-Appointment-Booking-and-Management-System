@@ -1,0 +1,8 @@
+{
+  "name": "medical-appointment-system-workspace",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix ./medical-appointment-system/frontend",
+    "setup": "npm install --prefix ./medical-appointment-system/backend && npm install --prefix ./medical-appointment-system/frontend"
+  }
+}
